@@ -16,5 +16,29 @@ docker pull docker.io/library/nginx:latest
 ```
 docker images //查看所有的镜像
 docker rmi //删除镜像
+docker rm -f ... //强制删除某容器
 ```
 
+```
+docker ps //查看容器状态
+```
+
+```
+docker run -p 80:80 //让容器内的网络环境与宿主机的网络环境一致，：前是宿主机，后是容器
+docker run -v 宿主机目录：容器内目录 //让宿主机与容器的目录相互挂载，修改会影响彼此
+```
+
+```
+//每次run都是开一个新的容器，如果只想对同一个容器进行启停，那么：
+docker stop id或名字
+docker start id或名字
+docker create //只创建容器而不启动
+```
+
+4.容器内部表现的就像一个独立完整的操作系统，可以通过linux 命令查看进程
+
+```
+docker exec id ps -ef 查看容器内进程情况
+```
+
+5.dockerfile是制作image的图纸
