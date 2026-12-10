@@ -42,3 +42,21 @@ docker exec id ps -ef 查看容器内进程情况
 ```
 
 5.dockerfile是制作image的图纸
+
+6.在同一个子网里的容器可相互通信，通过名字即可，不需要ip地址（有，但不需要通过这个查找）
+
+```
+docker network create network1 //创建一个network1子网
+docker run -d --network host nginx //创建并运行一个与宿主机网络连通的容器
+```
+
+7.多容器（容器编排技术）
+
+docker compose 将多个docker run合并到了yaml文件里。同一个compose里的容器共享一个子网
+
+```
+docker compose up //将编写好的compose文件启动
+docker compose stop
+docker compose start
+```
+
